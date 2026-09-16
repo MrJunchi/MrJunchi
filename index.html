@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>モデルカタログ(社内配布)</title>
+<meta name="description" content="社内向け3Dモデルカタログ。Boxフォルダからのダウンロード導線をまとめた一覧ページです。" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-mark">MODEL</span>
+        <span class="brand-sub">CATALOG</span>
+      </div>
+      <p class="header-note">社内配布用 / Boxからダウンロード</p>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>モデルカタログ</h1>
+      <p class="hero-desc">
+        現在は<strong>サンプルデータ</strong>で構成された骨組みです。実際のモデル情報に差し替えると、そのままカタログとして使えます。
+      </p>
+      <div class="search-bar">
+        <input type="search" id="searchInput" placeholder="モデル名・タグで検索" aria-label="モデルを検索" />
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="toolbar">
+      <div class="filter-chips" id="categoryFilters" role="tablist" aria-label="カテゴリで絞り込み"></div>
+      <div class="sort-control">
+        <label for="sortSelect">並び替え</label>
+        <select id="sortSelect">
+          <option value="updated_desc">更新が新しい順</option>
+          <option value="updated_asc">更新が古い順</option>
+          <option value="name_asc">名前順(あ→ん)</option>
+          <option value="size_desc">サイズが大きい順</option>
+          <option value="size_asc">サイズが小さい順</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="result-count" id="resultCount" aria-live="polite"></p>
+
+    <div class="grid" id="modelGrid"></div>
+    <p class="empty-state" id="emptyState" hidden>該当するモデルが見つかりませんでした。</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>社内利用のみ / 二次配布不可 &middot; このページはサンプルデータで構築されています</p>
+    </div>
+  </footer>
+
+  <div class="modal-overlay" id="modalOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="閉じる">&times;</button>
+      <div class="modal-thumb" id="modalThumb"></div>
+      <div class="modal-body">
+        <span class="badge" id="modalCategory"></span>
+        <h2 id="modalTitle"></h2>
+        <p class="modal-meta" id="modalMeta"></p>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-tags" id="modalTags"></div>
+        <a class="btn-primary" id="modalBoxLink" href="#" target="_blank" rel="noopener noreferrer">
+          Boxで開く / ダウンロード
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/models.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
