@@ -65,3 +65,14 @@ Box側からエクスポートした情報(CSV/JSONなど)や、手動でのコ�
 - サムネイル画像の実装(Box上の画像をエクスポートして `assets/` に配置)
 - 検索対象の拡充(説明文・担当者名など)
 - 将来的にBox APIと連携した自動同期(要: Box側でのアプリ登録・トークン発行)
+
+## Gemini 画像連携（資料作成）
+
+Claude Code から Gemini で画像を生成し、pptx / Word / HTML に埋め込むための仕組み。
+
+1. [Google AI Studio](https://aistudio.google.com/) → 「Get API key」でキーを発行（画像生成は有料枠が必要な場合あり）
+2. `.env.example` を `.env` にコピーして `GEMINI_API_KEY` を設定（`.env` は git 管理外）
+3. 動作確認: `python tools/gen_image.py "青い背景のシンプルな山のイラスト、文字なし" out/test.png`
+4. VSCode の Claude Code で「Geminiで図を作って資料にして」と依頼すると、`.claude/skills/gemini-image-docs` の手順で動く
+
+Python 3.9 以上が必要（追加ライブラリ不要）。pptx / Word を作る場合は `pip install python-pptx python-docx`。
